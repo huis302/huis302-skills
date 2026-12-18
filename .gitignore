@@ -1,0 +1,14 @@
+# Local personal Style DNA & temporary artifacts (never commit private writing habits)
+.writing-habits/
+style_profile.md
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs
+*.log
