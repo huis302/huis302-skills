@@ -1,125 +1,86 @@
-# writing-habit-distiller
+# huis302-skills
 
-> **个人改稿习惯沉淀 & 去 AI 味写作飞轮（Agent Skill）**  
-> 零第三方依赖 · 零额外 LLM API 费用 · 纯本地可移植 · 拿走就能用
+> **by [huis302](https://github.com/huis302)** · 面向真实创作者与效率实践者的开源 **Agent Skills** 合集  
+> 全部基于真实工作流打磨沉淀 · 零臃肿依赖 · 开箱即用 · 持续更新
 
-把每一次「手动删掉 AI 套话、换上自己的大白话、调整前 3 秒开头」的真实改稿动作，系统化沉淀为可演进的个人 **风格 DNA（`style_profile.md` + `style_memory.json`）**，让 AI 越写越像你自己，彻底告别千篇一律的“AI 味”。
+这里是 **huis302** 的个人开源 Agent Skills 总仓库。每一个 Skill 都来自真实自媒体与 AI 自动化生产实战，可直接装进 **Antigravity、Claude Code、Codex、Cursor** 等支持标准 `SKILL.md` 规范的 AI 编程 / 写作助手。
 
----
-
-## 为什么需要它？
-
-很多人给 AI 写了一大段“请说人话、不要太官方、有网感”的抽象提示词，但写出来还是满满 AI 味。  
-真正有效的方法是 **从你亲手改过的稿子里反推习惯**：
-
-1. **单篇纯净改稿，后台静默锁 `v0`**：改稿时面前只有一篇干净文稿，不用盯着左右双栏红绿 Diff 分心；哪怕去别的电脑改完再 `Cmd+A` 全选粘贴回来也能精准比对（内置空粘贴保护）。
-2. **4 张风格 DNA 卡片（按去 AI 味优先级排序）**：
-   - ⭐ **黄金「改前 → 改后」真实范例库（Few-Shot 最高优先级）** — 5~10 组真实改写对照，胜过 100 句抽象形容词
-   - 🚫 **绝对禁用 / 高频删减黑名单** — 反复砍掉的 AI 腔、空洞过渡与套路化结尾
-   - 🔁 **专属表达替换词典** — 书面/AI 表达 → 你的真实口语映射
-   - 📐 **开头钩子与行文节奏铁律** — 前 3 秒切入方式、平均句长切分与收口习惯
-3. **双层沉淀引擎（精确脚本 + AI 深度语义去噪）**：
-   - **Layer 1（确定性脚本）**：纯 Node.js 标准库脚本 `scripts/habit_distiller.mjs` 完成字符级 Myers Diff、三阶段句级对齐与候选提取；
-   - **Layer 2（Agent 语义归因）**：过滤一次性事实改错、错别字、他人署名与碎片截断，提炼跨篇可复用的高信号规则。
-4. **单篇幂等 & 尊重屏蔽**：同一篇稿子反复修改 50 次只记 `1` 篇有效命中；跨篇命中按 `1.0 + (hits - 1) × 0.35` 自动累加权重；手动屏蔽（`dismiss`）的规则永久墓碑化，绝不复活。
+> ⭐ **建议直接 Star 本仓库**：后续新打磨出的实战 Skill 都会持续追加到 `skills/` 目录下，一次收藏即可长期跟进。
 
 ---
 
-## 工作闭环一览
+## Skills 总目录
 
-```mermaid
-flowchart LR
-    A["1. 写前读 style_profile.md<br/>按四卡 DNA 去 AI 味出稿"] --> B["2. 后台静默锁 v0 原稿<br/>交付单篇干净稿给作者"]
-    B --> C["3. 作者自由手动改稿<br/>(本地 / 跨设备 / 直接粘贴)"]
-    C --> D["4. 脚本精确字句 Diff<br/>+ AI 深度语义去噪归因"]
-    D --> E["5. 幂等写入 style_memory.json<br/>自动刷新 style_profile.md"]
-    E --> A
-```
+| # | Skill | 一句话说明 | 依赖 | 文档 |
+| :---: | :--- | :--- | :---: | :---: |
+| **01** | **`writing-habit-distiller`** | **个人改稿习惯沉淀 & 去 AI 味写作飞轮**：静默锁 `v0` 原稿 → 精确字句 Diff + AI 深度语义去噪 → 沉淀四卡风格 DNA（`style_profile.md` + `style_memory.json`）→ 反哺后续写稿彻底去 AI 味 | Node.js 18+（零第三方依赖） | [使用说明](./skills/writing-habit-distiller/README.md) · [SKILL.md](./skills/writing-habit-distiller/SKILL.md) |
+
+*(更多来自真实工作流的效率与创作 Skills 持续打磨中……)*
 
 ---
 
 ## 快速安装
 
-要求：**Node.js 18+**（零 `npm install`，纯标准库运行）。
-
-### 方式 1：安装到全局 Skills 目录（推荐，全机任意项目通用）
+### 方式 1：使用 `skills` CLI 一键安装（支持多款 AI 助手）
 
 ```bash
-git clone https://github.com/0410wmj001-arch/writing-habit-distiller.git \
+npx skills add huis302/huis302-skills
+```
+
+### 方式 2：克隆后按需软链接（推荐，后续 `git pull` 一键同步更新）
+
+```bash
+# 1. 克隆合集仓到本地任意位置
+git clone https://github.com/huis302/huis302-skills.git ~/huis302-skills
+
+# 2. 链接到全局 Skills 目录（以 Antigravity 为例；按需替换为你想启用的 skill 名）
+mkdir -p ~/.gemini/config/skills
+ln -sfn ~/huis302-skills/skills/writing-habit-distiller \
   ~/.gemini/config/skills/writing-habit-distiller
 ```
 
-*(如使用 Claude Code / Codex / Cursor 等支持 `.agents/skills/` 或 `.claude/skills/` 规范的工具，直接 clone 到对应 skills 目录即可。)*
+> **其他客户端路径参考**：
+> - **单项目工作区**：链接或复制到项目根目录 `.agents/skills/<skill-name>`
+> - **Claude Code**：链接或复制到 `~/.claude/skills/<skill-name>`
+> - **Codex**：链接或复制到 `~/.codex/skills/<skill-name>`
 
-### 方式 2：安装到单个项目工作区
+### 后续更新
 
 ```bash
-git clone https://github.com/0410wmj001-arch/writing-habit-distiller.git \
-  .agents/skills/writing-habit-distiller
+cd ~/huis302-skills && git pull
 ```
 
 ---
 
-## 日常怎么用（直接跟 AI 对话即可）
-
-装好后，新开对话直接这样说就会自动触发：
-
-- **首次初始化**：`帮我初始化个人写作风格 DNA，我的定位是……`
-- **按风格写稿并锁基线**：`先读一下 style_profile.md，帮我按我的口吻写一篇关于 XX 的口播稿，并锁成 v0`
-- **改完沉淀习惯**：`这篇稿子我改完了（贴入改后稿或指定文件路径），帮我对比原稿沉淀这次的改稿习惯`
-- **定期清洗规则库**：`帮我巡检一下我的风格记忆库，把噪音规则清理或合并一下`
-
----
-
-## 附带 CLI 脚本速查
-
-`scripts/habit_distiller.mjs` 可独立脱离任何对话框架运行，所有数据默认存放在目标项目的 `style_profile.md` 与 `.writing-habits/` 下（可用 `--dir <path>` 指定目录）：
-
-```bash
-# 1. 初始化人设与空风格库
-node scripts/habit_distiller.mjs init --dir . \
-  --persona "专注实操提效的创作者，讲人话、重实测" \
-  --audience "想提效的从业者与创业者" \
-  --tone "大白话、克制干货、短句有节奏"
-
-# 2. 静默锁定 v0 原稿
-node scripts/habit_distiller.mjs lock --dir . --id ep01 --title "示例稿件" --file draft_v0.md
-
-# 3. 对比 v0 原稿与人工改后稿（内置空粘贴防误判保护）
-node scripts/habit_distiller.mjs diff --dir . --id ep01 --revised-file draft_final.md
-
-# 4. 幂等写入筛选后的规则 JSON 并自动重新渲染 style_profile.md
-node scripts/habit_distiller.mjs apply --dir . --id ep01 --rules-file curated_rules.json
-
-# 5. 查看风格库状态 / 永久屏蔽噪音规则
-node scripts/habit_distiller.mjs status --dir . --verbose
-node scripts/habit_distiller.mjs dismiss --dir . --rule-id <rule_id>
-```
-
----
-
-## 目录结构
+## 仓库结构
 
 ```text
-writing-habit-distiller/
-├── SKILL.md                             # Agent 核心主流程与触发条件
-├── scripts/
-│   └── habit_distiller.mjs              # 零依赖本地 Diff、幂等沉淀与渲染引擎
-├── references/
-│   ├── distillation_rubric.md           # 四卡 DNA 提炼、去噪红线与治理标准
-│   ├── workbench_architecture.md        # 实时静默改稿工作台 / SaaS 完整架构蓝图
-│   └── style_profile_template.md        # 标准 style_profile.md 输出模板
-├── README.md
-├── LICENSE
-└── .gitignore
+huis302-skills/
+├── README.md                                  # 合集总览（本文件）
+├── LICENSE                                    # MIT 开源协议
+├── .gitignore
+└── skills/
+    └── writing-habit-distiller/               # #01 改稿习惯沉淀与去 AI 味系统
+        ├── SKILL.md                           # Agent 核心主流程
+        ├── README.md                          # 详细使用文档与 CLI 速查
+        ├── scripts/
+        │   └── habit_distiller.mjs            # 零依赖本地 Diff / 幂等沉淀 / 渲染引擎
+        └── references/
+            ├── distillation_rubric.md         # 四卡 DNA 提炼与去噪红线
+            ├── workbench_architecture.md      # 实时静默改稿工作台 / SaaS 架构蓝图
+            └── style_profile_template.md      # 标准 style_profile.md 模板
 ```
 
 ---
 
-## 想做成 Web 工作台 / SaaS？
+## 设计原则（huis302 出品标准）
 
-如果你希望把这套流程做成带浏览器的「单篇纯净改稿 + 停笔 1.2 秒静默沉淀 + 关页 `sendBeacon` 兜底 + 跨电脑全选粘贴保护」完整 Web 应用，可直接参阅内置工程蓝图：[references/workbench_architecture.md](./references/workbench_architecture.md)。
+1. **真实实战优先**：不堆概念，每条流程与防坑护栏都来自真实高频使用场景。
+2. **零黑盒、强可移植**：优先使用纯标准库脚本 + 人类可读的 Markdown/JSON 产物，换工具、换电脑不锁死。
+3. **渐进披露**：精简 `SKILL.md` 主流程，把长文档与架构规范拆分进 `references/`，不浪费上下文窗口。
+
+---
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](./LICENSE) © [huis302](https://github.com/huis302)
