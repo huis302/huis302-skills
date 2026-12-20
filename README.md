@@ -14,6 +14,7 @@
 | # | Skill | 一句话说明 | 依赖 | 文档 |
 | :---: | :--- | :--- | :---: | :---: |
 | **01** | **`writing-habit-distiller`** | **个人改稿习惯沉淀 & 去 AI 味写作飞轮**：静默锁 `v0` 原稿 → 精确字句 Diff + AI 深度语义去噪 → 沉淀四卡风格 DNA（`style_profile.md` + `style_memory.json`）→ 反哺后续写稿彻底去 AI 味 | Node.js 18+（零第三方依赖） | [使用说明](./skills/writing-habit-distiller/README.md) · [SKILL.md](./skills/writing-habit-distiller/SKILL.md) |
+| **02** | **`huis302-blueprint-learner`** | **极简费曼蓝图自学器**：问大领域自动出「总览路线页 + 多张可互相点击跳转专题页」，问单概念出极简单页；采用「外层清爽少字 + 点开深潜抽屉零跳步讲透 + 动手微互动」，离线可用并附同名 Markdown | Node.js 18+（零第三方依赖） | [使用说明](./skills/huis302-blueprint-learner/README.md) · [SKILL.md](./skills/huis302-blueprint-learner/SKILL.md) |
 
 *(更多来自真实工作流的效率与创作 Skills 持续打磨中……)*
 
@@ -60,15 +61,22 @@ huis302-skills/
 ├── LICENSE                                    # MIT 开源协议
 ├── .gitignore
 └── skills/
-    └── writing-habit-distiller/               # #01 改稿习惯沉淀与去 AI 味系统
-        ├── SKILL.md                           # Agent 核心主流程
-        ├── README.md                          # 详细使用文档与 CLI 速查
+    ├── writing-habit-distiller/               # #01 改稿习惯沉淀与去 AI 味系统
+    │   ├── SKILL.md                           # Agent 核心主流程
+    │   ├── README.md                          # 详细使用文档与 CLI 速查
+    │   ├── scripts/
+    │   │   └── habit_distiller.mjs            # 零依赖本地 Diff / 幂等沉淀 / 渲染引擎
+    │   └── references/
+    │       ├── distillation_rubric.md         # 四卡 DNA 提炼与去噪红线
+    │       ├── workbench_architecture.md      # 实时静默改稿工作台 / SaaS 架构蓝图
+    │       └── style_profile_template.md      # 标准 style_profile.md 模板
+    └── huis302-blueprint-learner/             # #02 蓝图自学器（全局蓝图 + 清单 + 关联 + 路径）
+        ├── SKILL.md                           # 四步吃透陌生概念主流程
+        ├── README.md                          # 安装与使用示例
         ├── scripts/
-        │   └── habit_distiller.mjs            # 零依赖本地 Diff / 幂等沉淀 / 渲染引擎
+        │   └── render_blueprint.mjs           # 零依赖 JSON → 交互蓝图 HTML + MD 引擎
         └── references/
-            ├── distillation_rubric.md         # 四卡 DNA 提炼与去噪红线
-            ├── workbench_architecture.md      # 实时静默改稿工作台 / SaaS 架构蓝图
-            └── style_profile_template.md      # 标准 style_profile.md 模板
+            └── blueprint_schema.md            # 结构化 JSON 字段与教学红线规范
 ```
 
 ---
