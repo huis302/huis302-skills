@@ -397,7 +397,16 @@ h2 .sec-no { font: 600 13px var(--mono); color: var(--accent); }
 .bp-step.active { border-color: var(--accent); background: var(--accent-bg); }
 .bp-step-num { display: block; font: 600 12px var(--mono); color: var(--accent); margin-bottom: 4px; }
 .bp-step-title { display: block; font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.35; }
-.bp-step-tag { display: block; margin-top: 5px; font-size: 13px; color: var(--muted); }
+.bp-step-kw {
+  display: inline-block;
+  margin-top: 6px;
+  font: 600 12px/1.3 var(--mono), var(--sans);
+  color: var(--accent);
+  background: rgba(19, 93, 102, 0.08);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+.bp-step.active .bp-step-kw { background: rgba(19, 93, 102, 0.14); }
 
 .bp-plain-panel { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
 .bp-plain-main { margin: 0; font-size: 15.5px; color: var(--ink); }
@@ -423,6 +432,14 @@ h2 .sec-no { font: 600 13px var(--mono); color: var(--accent); }
 .ck-left input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; flex: none; }
 .ck-title-btn { border: none; background: none; padding: 0; text-align: left; font: 600 15.5px/1.4 var(--sans); color: var(--ink); cursor: pointer; }
 .ck-title-btn:hover { color: var(--accent); }
+.ck-kw {
+  font: 600 12px/1.3 var(--mono), var(--sans);
+  color: var(--accent);
+  background: rgba(19, 93, 102, 0.07);
+  padding: 2px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
 .ck-row.is-done .ck-title-btn { text-decoration: line-through; color: var(--muted); }
 .ck-right { display: flex; align-items: center; gap: 8px; }
 .lv { font-size: 12.5px; font-weight: 600; padding: 2px 8px; border-radius: 5px; white-space: nowrap; }
@@ -591,7 +608,7 @@ details.quiz p { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; }
           <button class="bp-step ${i === 0 ? "active" : ""}" data-node="${esc(n.id)}">
             <span class="bp-step-num">${esc(n.step || `0${i + 1}`)}</span>
             <span class="bp-step-title">${esc(n.title)}</span>
-            ${n.tag ? `<span class="bp-step-tag">${esc(n.tag)}</span>` : ""}
+            ${n.keyword || n.tag ? `<span class="bp-step-kw">${esc(n.keyword || n.tag)}</span>` : ""}
           </button>`
           )
           .join("")}
@@ -626,9 +643,10 @@ details.quiz p { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; }
           return `
           <div class="ck-row ${hasDeep ? "has-deep" : ""}" data-level="${esc(c.level || "must")}" data-node-ref="${esc(c.nodeId || "")}">
             <div class="ck-head">
-              <div class="ck-left">
+              <div class="ck-left" style="flex-wrap:wrap;gap:6px 10px;">
                 <input type="checkbox" data-ck="${esc(c.id)}" aria-label="标记已搞懂">
                 <button class="ck-title-btn" ${hasDeep ? `data-open-idx="${idx}"` : ""}>${esc(c.title)}</button>
+                ${c.keyword ? `<span class="ck-kw">${esc(c.keyword)}</span>` : ""}
               </div>
               <div class="ck-right">
                 <span class="lv ${lm.cls}">${lm.text}</span>

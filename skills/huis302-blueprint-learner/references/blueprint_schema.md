@@ -48,8 +48,32 @@
         ],
         "contextSuffix": "（全部练完才上线供日常聊天）"
       },
-      "blueprint": { "nodes": [] },
-      "checklist": [],
+      "blueprint": {
+        "nodes": [
+          {
+            "id": "s1",
+            "step": "01",
+            "title": "大白话步骤名（如：准备干净课本）",
+            "keyword": "极简专有名词关键词（如：数据清洗，≤12字）",
+            "plain": "2 句大白话说明",
+            "input": "进来的东西",
+            "output": "出去的东西",
+            "term": "完整专业叫法（展开面板里展示）"
+          }
+        ]
+      },
+      "checklist": [
+        {
+          "id": "k1",
+          "nodeId": "s1",
+          "title": "大白话知识点标题",
+          "keyword": "1-2个精炼专有名词（如：数据清洗 / BPE · 词向量）",
+          "level": "must | next | skip",
+          "summary": "外层 1 句大白话",
+          "example": "外层 1 行例子",
+          "deepDive": { "why": "", "steps": [], "takeaway": "", "terms": [] }
+        }
+      ],
       "relations": { "steps": [], "links": [], "lab": {} },
       "learningPath": { "steps": [], "misconceptions": [], "skipNow": [], "selfCheck": [] }
     }
